@@ -1,0 +1,260 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mental Wellness Quiz</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        .quiz-container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .question {
+            margin-bottom: 20px;
+        }
+        .question label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        .question input[type="radio"] {
+            margin-right: 10px;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 4px;
+            text-align: center;
+            font-size: 18px;
+        }
+        .green {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .yellow {
+            background-color: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+        .red {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .score-bar {
+            width: 100%;
+            height: 20px;
+            background-color: #e0e0e0;
+            border-radius: 10px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+        .score-fill {
+            height: 100%;
+            transition: width 0.5s ease-in-out;
+        }
+    </style>
+</head>
+<body>
+    <div class="quiz-container">
+        <h1>Mental Wellness Assessment</h1>
+        <p>This quick quiz will help assess your mental wellness based on daily habits and feelings. Answer honestly with Yes or No. At the end, you'll get a score and personalized advice, like from a wellness professional.</p>
+        
+        <form id="quizForm">
+            <div class="question">
+                <label>1. Do you get 7 or more hours of sleep most nights?</label>
+                <input type="radio" name="q1" value="yes"> Yes
+                <input type="radio" name="q1" value="no"> No
+            </div>
+            
+            <div class="question">
+                <label>2. Do you feel physically tired during the day? (No is better)</label>
+                <input type="radio" name="q2" value="yes"> Yes
+                <input type="radio" name="q2" value="no"> No
+            </div>
+            
+            <div class="question">
+                <label>3. Do you feel mentally exhausted by midday? (No is better)</label>
+                <input type="radio" name="q3" value="yes"> Yes
+                <input type="radio" name="q3" value="no"> No
+            </div>
+            
+            <div class="question">
+                <label>4. Do you feel sad more days than not? (No is better)</label>
+                <input type="radio" name="q4" value="yes"> Yes
+                <input type="radio" name="q4" value="no"> No
+            </div>
+            
+            <div class="question">
+                <label>5. Do you feel anxious in social situations? (No is better)</label>
+                <input type="radio" name="q5" value="yes"> Yes
+                <input type="radio" name="q5" value="no"> No
+            </div>
+            
+            <div class="question">
+                <label>6. Do you have 5 or more close friends?</label>
+                <input type="radio" name="q6" value="yes"> Yes
+                <input type="radio" name="q6" value="no"> No
+            </div>
+            
+            <div class="question">
+                <label>7. Do you eat a balanced meal at least once a day?</label>
+                <input type="radio" name="q7" value="yes"> Yes
+                <input type="radio" name="q7" value="no"> No
+            </div>
+            
+            <div class="question">
+                <label>8. Do you exercise for 30 minutes or more, 3 times a week?</label>
+                <input type="radio" name="q8" value="yes"> Yes
+                <input type="radio" name="q8" value="no"> No
+            </div>
+            
+            <div class="question">
+                <label>9. Do you feel motivated to start your day most mornings?</label>
+                <input type="radio" name="q9" value="yes"> Yes
+                <input type="radio" name="q9" value="no"> No
+            </div>
+            
+            <div class="question">
+                <label>10. Do you have a regular routine (structured schedule)?</label>
+                <input type="radio" name="q10" value="yes"> Yes
+                <input type="radio" name="q10" value="no"> No
+            </div>
+            
+            <div class="question">
+                <label>11. Do you feel supported by family?</label>
+                <input type="radio" name="q11" value="yes"> Yes
+                <input type="radio" name="q11" value="no"> No
+            </div>
+            
+            <div class="question">
+                <label>12. Are you more optimistic (glass half full)?</label>
+                <input type="radio" name="q12" value="yes"> Yes
+                <input type="radio" name="q12" value="no"> No
+            </div>
+            
+            <div class="question">
+                <label>13. Do you drink caffeine after noon? (No is better)</label>
+                <input type="radio" name="q13" value="yes"> Yes
+                <input type="radio" name="q13" value="no"> No
+            </div>
+            
+            <div class="question">
+                <label>14. Do you feel productive at work or home most days?</label>
+                <input type="radio" name="q14" value="yes"> Yes
+                <input type="radio" name="q14" value="no"> No
+            </div>
+            
+            <button type="button" onclick="calculateScore()">Get Your Wellness Score</button>
+        </form>
+        
+        <div id="result" style="display: none;"></div>
+    </div>
+
+    <script>
+        function calculateScore() {
+            const form = document.getElementById('quizForm');
+            const answers = [];
+            let score = 0;
+            const total = 14;
+            
+            // Collect answers and calculate score
+            for (let i = 1; i <= 14; i++) {
+                const radios = form.querySelector(`input[name="q${i}"]:checked`);
+                if (!radios) {
+                    alert('Please answer all questions.');
+                    return;
+                }
+                const answer = radios.value;
+                answers.push(answer);
+                
+                // Scoring logic: +1 for positive indicators
+                // q1: yes +1
+                if (i === 1 && answer === 'yes') score++;
+                // q2: no +1
+                if (i === 2 && answer === 'no') score++;
+                // q3: no +1
+                if (i === 3 && answer === 'no') score++;
+                // q4: no +1
+                if (i === 4 && answer === 'no') score++;
+                // q5: no +1
+                if (i === 5 && answer === 'no') score++;
+                // q6: yes +1
+                if (i === 6 && answer === 'yes') score++;
+                // q7: yes +1
+                if (i === 7 && answer === 'yes') score++;
+                // q8: yes +1
+                if (i === 8 && answer === 'yes') score++;
+                // q9: yes +1
+                if (i === 9 && answer === 'yes') score++;
+                // q10: yes +1
+                if (i === 10 && answer === 'yes') score++;
+                // q11: yes +1
+                if (i === 11 && answer === 'yes') score++;
+                // q12: yes +1
+                if (i === 12 && answer === 'yes') score++;
+                // q13: no +1
+                if (i === 13 && answer === 'no') score++;
+                // q14: yes +1
+                if (i === 14 && answer === 'yes') score++;
+            }
+            
+            const percentage = Math.round((score / total) * 100);
+            const resultDiv = document.getElementById('result');
+            let colorClass = '';
+            let message = '';
+            let advice = '';
+            
+            if (percentage >= 70) {
+                colorClass = 'green';
+                message = `Great job! Your wellness score is \( {score}/ \){total} (${percentage}%). You're doing well overall.`;
+                advice = `Keep up the positive habits like good sleep, exercise, and social connections. Consider maintaining a gratitude journal to sustain optimism. If you'd like, explore mindfulness apps for ongoing balance.`;
+            } else if (percentage >= 40) {
+                colorClass = 'yellow';
+                message = `Room for improvement. Your wellness score is \( {score}/ \){total} (${percentage}%). You're in a moderate space—small changes can make a big difference.`;
+                advice = `Focus on one area: aim for consistent sleep or add a short daily walk. Build social support by reaching out to a friend weekly. Track your mood in a simple journal and consider talking to a trusted confidant or professional for tailored support.`;
+            } else {
+                colorClass = 'red';
+                message = `Time for some self-care. Your wellness score is \( {score}/ \){total} (${percentage}%). This suggests potential challenges worth addressing.`;
+                advice = `Prioritize basics: establish a wind-down routine for better sleep and limit caffeine. Start small with exercise or balanced meals. You're not alone—reach out to family, friends, or a mental health professional (like through a hotline or therapist) for compassionate guidance. Remember, seeking help is a strength.`;
+            }
+            
+            const barColor = percentage >= 70 ? '#28a745' : percentage >= 40 ? '#ffc107' : '#dc3545';
+            resultDiv.innerHTML = `
+                <div class="${colorClass}">
+                    <h2>${message}</h2>
+                    <div class="score-bar">
+                        <div class="score-fill" style="width: \( {percentage}%; background-color: \){barColor};"></div>
+                    </div>
+                    <p><strong>Professional-like Advice:</strong> ${advice}</p>
+                    <p>This is not a clinical diagnosis but a starting point for reflection. For personalized help, consult a healthcare provider.</p>
+                </div>
+            `;
+            resultDiv.style.display = 'block';
+        }
+    </script>
+</body>
+</html>
